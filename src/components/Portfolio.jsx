@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import SectionHeading from './SectionHeading'
 
 // Replace this with your actual Railway backend URL
-const API_URL = "https://YOUR-ACTUAL-RAILWAY-DOMAIN";
+const API_URL = "https://strapi-backend-production-a59fcfd2.up.railway.app";
 
 function getPortfolioImages(items) {
   return items.flatMap((item, itemIndex) => {
