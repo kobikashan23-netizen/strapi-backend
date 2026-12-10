@@ -2,8 +2,7 @@
 import { useEffect, useState } from 'react'
 import SectionHeading from './SectionHeading'
 
-// Replace this with your actual Railway backend URL
-const API_URL = "https://strapi-backend-production-a59fcfd2.up.railway.app";
+const API_URL = "https://strapi-backend-production-a59fcfd2.up.railway.app"
 
 function getPortfolioImages(items) {
   return items.flatMap((item, itemIndex) => {
@@ -36,7 +35,7 @@ export default function Portfolio() {
     async function loadPortfolio() {
       try {
         const response = await fetch(
-          `${API_URL}/api/portfolios?populate=folio`,
+          `${API_URL}/api/portfolios?populate[folio]=true`,
           { signal: controller.signal }
         )
 
@@ -51,7 +50,6 @@ export default function Portfolio() {
         }
 
         setImages(getPortfolioImages(result.data))
-
       } catch (requestError) {
         if (requestError.name !== 'AbortError') {
           setError(requestError.message || 'Unable to load portfolio')
@@ -71,40 +69,27 @@ export default function Portfolio() {
   return (
     <section className="section" id="portfolio">
       <div className="container">
-
         <SectionHeading title="Portfolio" />
 
-        {loading && (
-          <p className="portfolio-status">
-            Loading portfolio...
-          </p>
-        )}
+        {loading && <p className="portfolio-status">Loading portfolio...</p>}
 
         {error && (
-          <p className="portfolio-status" role="alert">
-            {error}
-          </p>
+          <p className="portfolio-status" role="alert">{error}</p>
         )}
 
         {!loading && !error && images.length === 0 && (
-          <p className="portfolio-status">
-            No portfolio images available.
-          </p>
+          <p className="portfolio-status">No portfolio images available.</p>
         )}
 
         {images.length > 0 && (
           <div className="portfolio-grid">
             {images.map((image) => (
               <article className="portfolio-card" key={image.id}>
-                <img
-                  src={image.url}
-                  alt={image.alt}
-                />
+                <img src={image.url} alt={image.alt} />
               </article>
             ))}
           </div>
         )}
-
       </div>
     </section>
   )
